@@ -21,8 +21,9 @@ export async function POST(req: Request) {
   if (!form) return NextResponse.json({ ok: false, error: "잘못된 요청입니다." }, { status: 400 });
   const auth = checkAdmin(form.get("password"));
   if (auth !== "ok") return NextResponse.json({ ok: false, error: "비밀번호가 올바르지 않습니다." }, { status: 401 });
+  // 새 방식 Blob 연결은 BLOB_STORE_ID만 넣어 주고, 인증은 Vercel이 자동(OIDC)으로 처리합니다.
   const token = blobToken();
-  if (!token) {
+  if (!token && !process.env.BLOB_STORE_ID) {
     return NextResponse.json(
       { ok: false, error: "사진 저장소(Vercel Blob)가 아직 연결되지 않았습니다." },
       { status: 503 }
@@ -40,7 +41,7 @@ export async function POST(req: Request) {
     access: "public",
     addRandomSuffix: true,
     contentType: file.type,
-    token,
+    ...(token ? { token } : {}),
   });
   return NextResponse.json({ ok: true, url: blob.url });
 }
