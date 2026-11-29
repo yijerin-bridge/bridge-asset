@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import Link from "next/link";
-import { publishedInsights } from "@/lib/insights";
+import { getPublishedInsights } from "@/lib/allInsights";
 import { SectionHeading, CtaSection } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function InsightsPage() {
-  const sorted = [...publishedInsights].sort((a, b) => b.date.localeCompare(a.date));
+export default async function InsightsPage() {
+  const sorted = [...(await getPublishedInsights())].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
       <JsonLd

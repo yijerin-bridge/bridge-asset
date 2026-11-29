@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { members } from "@/lib/members";
-import { publishedInsights } from "@/lib/insights";
+import { getPublishedInsights } from "@/lib/allInsights";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const insightPages: MetadataRoute.Sitemap = publishedInsights.map((i) => ({
+  const insightPages: MetadataRoute.Sitemap = (await getPublishedInsights()).map((i) => ({
     url: `${site.url}/insights/${i.slug}`,
     lastModified: new Date(i.updated ?? i.date),
     changeFrequency: "monthly",

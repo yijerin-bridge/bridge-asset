@@ -90,6 +90,7 @@ export default function AdminClient() {
             </button>
           ))}
           <button onClick={() => void load(pw)} className="rounded-full bg-slate-100 px-3 py-1.5 font-medium text-slate-600">새로고침</button>
+          <a href="/admin/insights" className="rounded-full bg-ink-950 px-3 py-1.5 font-medium text-white">글 관리</a>
           <PushToggle pw={pw} />
         </div>
       </div>

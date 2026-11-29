@@ -2,13 +2,14 @@ import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { members } from "@/lib/members";
 import { funds, angelInvestments } from "@/lib/portfolio";
-import { publishedInsights } from "@/lib/insights";
+import { getPublishedInsights } from "@/lib/allInsights";
 
 // llms.txt — AI(ChatGPT·Perplexity·Claude·네이버 AI)가 읽는 사이트 안내서.
 // 사이트 데이터에서 자동 생성되어 항상 최신 상태로 유지됩니다.
 export const dynamic = "force-static";
 
-export function GET() {
+export async function GET() {
+  const publishedInsights = await getPublishedInsights();
   const ceo = members.find((m) => m.ceo) ?? members[0];
   const u = site.url;
   const nl = "\n";

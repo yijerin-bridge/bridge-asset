@@ -57,3 +57,35 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- 에디터로 쓴 인사이트 본문 (/admin/insights) ---------- */
+.article-body { font-size: 1rem; line-height: 1.75; color: #334155; }
+.article-body > * + * { margin-top: 0.85em; }
+.article-body h2 { font-size: 1.25rem; line-height: 1.4; font-weight: 700; color: #0b0b0c; }
+.article-body > h2:not(:first-child) { margin-top: 2.5rem; }
+.article-body h3 { font-size: 1.1rem; line-height: 1.45; font-weight: 700; color: #0b0b0c; margin-top: 1.6em; }
+.article-body h2 + *, .article-body h3 + * { margin-top: 0.75rem; }
+.article-body a { color: #2c2c30; text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 3px; }
+.article-body a:hover { color: #0b0b0c; }
+.article-body strong { color: #0b0b0c; }
+.article-body ul { list-style: disc; padding-left: 1.3em; }
+.article-body ol { list-style: decimal; padding-left: 1.3em; }
+.article-body li + li { margin-top: 0.4em; }
+.article-body li p { margin: 0; }
+.article-body li::marker { color: #0b0b0c; }
+.article-body blockquote { border-left: 4px solid #0b0b0c; background: #f4f4f5; padding: 1rem 1.25rem; color: #0b0b0c; }
+.article-body hr { border: 0; border-top: 1px solid #e2e8f0; margin: 2.2em 0; }
+.article-body img { max-width: 100%; height: auto; border-radius: 1rem; border: 1px solid #e2e8f0; margin: 1.5rem auto 0; }
+.article-body img + p:has(> em:only-child) { margin-top: 0.5rem; font-size: 0.75rem; color: #64748b; }
+.article-body .tableWrapper, .article-body > table { overflow-x: auto; }
+.article-body table { width: 100%; border-collapse: collapse; font-size: 0.9em; line-height: 1.6; }
+.article-body th, .article-body td { border: 1px solid #e2e8f0; padding: 0.6em 0.8em; vertical-align: top; text-align: left; position: relative; }
+.article-body th { background: #f8fafc; font-weight: 600; color: #0b0b0c; }
+.article-body th p, .article-body td p { margin: 0; }
+.article-body div[data-youtube-video] iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 1rem; }
+
+/* 에디터 전용 */
+.editor-surface { min-height: 480px; outline: none; }
+.editor-surface p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: #94a3b8; }
+.editor-surface img.ProseMirror-selectednode { outline: 3px solid #48484e; }
+.editor-surface .selectedCell::after { content: ""; position: absolute; inset: 0; background: rgb(15 23 42 / 0.08); pointer-events: none; }

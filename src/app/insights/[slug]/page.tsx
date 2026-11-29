@@ -3,7 +3,8 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
-import { insights, publishedInsights, getInsight } from "@/lib/insights";
+import { getAllInsights, getPublishedInsights, findInsight } from "@/lib/allInsights";
+import { splitAtH2 } from "@/lib/insightHtml";
 import { CtaSection, InlineCta } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
@@ -11,13 +12,13 @@ import { ogImageFor } from "@/lib/ogImage";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return insights.map((i) => ({ slug: i.slug }));
+export async function generateStaticParams() {
+  return (await getAllInsights()).map((i) => ({ slug: i.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const a = getInsight(slug);
+  const a = await findInsight(decodeURIComponent(slug));
   if (!a) return {};
   return {
     title: a.title,
@@ -51,10 +52,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function InsightPage({ params }: Props) {
   const { slug } = await params;
-  const a = getInsight(slug);
+  const a = await findInsight(decodeURIComponent(slug));
   if (!a) notFound();
 
-  const others = publishedInsights.filter((x) => x.slug !== a.slug).slice(0, 2);
+  const others = (await getPublishedInsights()).filter((x) => x.slug !== a.slug).slice(0, 2);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -127,6 +128,20 @@ export default async function InsightPage({ params }: Props) {
             {a.lead}
           </p>
 
+          {a.source === "editor" ? (
+            <div className="mt-10">
+              {(() => {
+                const parts = splitAtH2(a.html);
+                const mid = Math.floor(parts.length / 2);
+                return parts.map((h, i) => (
+                  <Fragment key={i}>
+                    {i === mid && mid > 0 && <InlineCta source={`insight:${a.title}`} />}
+                    <div className={`article-body ${i > 0 ? "mt-10" : ""}`} dangerouslySetInnerHTML={{ __html: h }} />
+                  </Fragment>
+                ));
+              })()}
+            </div>
+          ) : (
           <div className="mt-10 space-y-10">
             {a.sections.map((s, si) => (
               <Fragment key={s.heading}>
@@ -206,6 +221,7 @@ export default async function InsightPage({ params }: Props) {
               </Fragment>
             ))}
           </div>
+          )}
 
           {/* FAQ */}
           {a.faqs.length > 0 && (

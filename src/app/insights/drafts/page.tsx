@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { draftInsights } from "@/lib/insights";
+import { getDraftInsights } from "@/lib/allInsights";
 
 // 초안 검토용 비공개 페이지 — 색인 안 됨, 내비/사이트맵/llms 미노출.
 export const metadata: Metadata = {
@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function DraftsPage() {
-  const sorted = [...draftInsights].sort((a, b) => b.date.localeCompare(a.date));
+export default async function DraftsPage() {
+  const sorted = [...(await getDraftInsights())].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <section className="mx-auto max-w-4xl px-4 sm:px-6 py-16">
       <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
