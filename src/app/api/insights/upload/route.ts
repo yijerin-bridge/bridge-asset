@@ -39,12 +39,13 @@ export async function POST(req: Request) {
   const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
   try {
     const blob = await put(`insights/${new Date().toISOString().slice(0, 10)}.${ext}`, file, {
-      access: "public",
+      // 저장소가 비공개(Private)라 비공개로 올리고, /media/ 주소로 보여줍니다.
+      access: "private",
       addRandomSuffix: true,
       contentType: file.type,
       ...(token ? { token } : {}),
     });
-    return NextResponse.json({ ok: true, url: blob.url });
+    return NextResponse.json({ ok: true, url: `/media/${blob.pathname}` });
   } catch (e) {
     console.error("Blob 업로드 실패", e);
     const msg = e instanceof Error ? e.message : String(e);

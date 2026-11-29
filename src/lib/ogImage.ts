@@ -7,8 +7,9 @@ import { site } from "@/lib/site";
 // public/images/og/ 에 미리 생성해 두며, 없으면 기본 OG 이미지로 넘어갑니다.
 export function ogImageFor(heroSrc?: string): string {
   if (!heroSrc) return `${site.url}/opengraph-image`;
-  // 에디터에서 올린 대표이미지(Vercel Blob, JPG)는 그대로 씁니다.
+  // 에디터에서 올린 대표이미지(JPG, /media/ 주소)는 그대로 씁니다.
   if (/^https?:/.test(heroSrc)) return heroSrc;
+  if (heroSrc.startsWith("/media/")) return `${site.url}${heroSrc}`;
 
   const m = heroSrc.match(/^\/images\/insights\/(.+)\.[^.]+$/);
   if (!m) return `${site.url}/opengraph-image`;
