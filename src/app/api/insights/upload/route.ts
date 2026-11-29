@@ -37,11 +37,17 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "사진이 너무 큽니다 (4MB 이하)." }, { status: 413 });
   }
   const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-  const blob = await put(`insights/${new Date().toISOString().slice(0, 10)}.${ext}`, file, {
-    access: "public",
-    addRandomSuffix: true,
-    contentType: file.type,
-    ...(token ? { token } : {}),
-  });
-  return NextResponse.json({ ok: true, url: blob.url });
+  try {
+    const blob = await put(`insights/${new Date().toISOString().slice(0, 10)}.${ext}`, file, {
+      access: "public",
+      addRandomSuffix: true,
+      contentType: file.type,
+      ...(token ? { token } : {}),
+    });
+    return NextResponse.json({ ok: true, url: blob.url });
+  } catch (e) {
+    console.error("Blob 업로드 실패", e);
+    const msg = e instanceof Error ? e.message : String(e);
+    return NextResponse.json({ ok: false, error: `사진 저장 실패: ${msg}` }, { status: 500 });
+  }
 }
