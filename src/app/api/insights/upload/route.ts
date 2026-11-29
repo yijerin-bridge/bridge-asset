@@ -3,6 +3,16 @@ import { put } from "@vercel/blob";
 import { checkAdmin } from "@/lib/adminAuth";
 
 export const runtime = "nodejs";
+
+// Blob 토큰 찾기: 기본 이름(BLOB_READ_WRITE_TOKEN)이 없으면, 연결 시 접두어를 바꾼 경우
+// (예: BRIDGE_IMAGES_READ_WRITE_TOKEN)까지 값 모양(vercel_blob_rw_)으로 찾습니다.
+function blobToken(): string | undefined {
+  if (process.env.BLOB_READ_WRITE_TOKEN) return process.env.BLOB_READ_WRITE_TOKEN;
+  for (const [k, v] of Object.entries(process.env)) {
+    if (k.endsWith("READ_WRITE_TOKEN") && v?.startsWith("vercel_blob_rw_")) return v;
+  }
+  return undefined;
+}
 export const dynamic = "force-dynamic";
 
 // 에디터 사진 업로드 → Vercel Blob (환경변수 BLOB_READ_WRITE_TOKEN)
@@ -11,7 +21,8 @@ export async function POST(req: Request) {
   if (!form) return NextResponse.json({ ok: false, error: "잘못된 요청입니다." }, { status: 400 });
   const auth = checkAdmin(form.get("password"));
   if (auth !== "ok") return NextResponse.json({ ok: false, error: "비밀번호가 올바르지 않습니다." }, { status: 401 });
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+  const token = blobToken();
+  if (!token) {
     return NextResponse.json(
       { ok: false, error: "사진 저장소(Vercel Blob)가 아직 연결되지 않았습니다." },
       { status: 503 }
@@ -29,6 +40,7 @@ export async function POST(req: Request) {
     access: "public",
     addRandomSuffix: true,
     contentType: file.type,
+    token,
   });
   return NextResponse.json({ ok: true, url: blob.url });
 }
