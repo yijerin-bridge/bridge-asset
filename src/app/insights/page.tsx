@@ -36,31 +36,42 @@ export default async function InsightsPage() {
         {sorted.length === 0 ? (
           <p className="text-center text-slate-500">준비 중입니다.</p>
         ) : (
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
             {sorted.map((a) => (
               <li key={a.slug}>
                 <Link
                   href={`/insights/${a.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-ink-600 hover:shadow-md transition-all duration-200 cursor-pointer"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-ink-600 hover:shadow-md transition-all duration-200 cursor-pointer"
                 >
-                  <div className="flex items-center gap-2 text-xs">
-                    <span className="rounded-full bg-ink-50 px-2.5 py-1 font-semibold text-ink-700">
-                      {a.category}
-                    </span>
-                    <span className="text-slate-400">{a.date}</span>
+                  <div className="aspect-[16/10] overflow-hidden bg-slate-100">
+                    {a.heroImage ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={a.heroImage.src}
+                        alt={a.heroImage.alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center bg-ink-950 px-6 text-center text-sm font-semibold text-white/80">
+                        {a.category}
+                      </div>
+                    )}
                   </div>
-                  <h2 className="mt-4 text-lg font-bold leading-snug text-ink-950 group-hover:text-ink-700">
-                    {a.title}
-                  </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">
-                    {a.description}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-ink-700 group-hover:text-point-600 transition-colors duration-200">
-                    읽어보기
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-                    </svg>
-                  </span>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-center gap-2 text-xs">
+                      <span className="rounded-full bg-ink-50 px-2.5 py-1 font-semibold text-ink-700">
+                        {a.category}
+                      </span>
+                      <span className="text-slate-400">{a.date}</span>
+                    </div>
+                    <h2 className="mt-3 text-base font-bold leading-snug text-ink-950 line-clamp-2 group-hover:text-ink-700">
+                      {a.title}
+                    </h2>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">
+                      {a.description}
+                    </p>
+                  </div>
                 </Link>
               </li>
             ))}
