@@ -157,9 +157,10 @@ export default function InsightEditor({
   }, [editor]);
 
   const kwList = useMemo(() => keywords.split(",").map((k) => k.trim()).filter(Boolean), [keywords]);
-  // 글자수 = 첫 문단 + 본문 + FAQ (공백 포함), 홈페이지 글 기준(2,500자 이하)과 같은 방식
+  // 글자수 = 첫 문단 + 본문 + FAQ
   const fullText = [lead, bodyText, ...faqs.flatMap((f) => [f.q, f.a])].join("\n");
   const charCount = fullText.replace(/\n/g, "").length;
+  const charCountNoSpace = fullText.replace(/\s/g, "").length;
 
   async function save(next: "draft" | "published") {
     if (!editor) return;
@@ -446,21 +447,21 @@ export default function InsightEditor({
 
         <section className="rounded-lg border border-slate-200 bg-white p-5">
           <h2 className="text-sm font-medium text-ink-950">글 점검</h2>
-          <p className={`mt-2 text-sm ${charCount > 2500 ? "text-red-600" : "text-slate-700"}`}>
+          <p className="mt-2 text-sm text-slate-700">
             글자수 {charCount.toLocaleString()}자
-            <span className="ml-1 text-xs text-slate-400">첫 문단+본문+FAQ, 공백 포함, 기준 2,500자 이하</span>
+            <span className="ml-1 text-xs text-slate-400">공백 제외 {charCountNoSpace.toLocaleString()}자 · 첫 문단+본문+FAQ</span>
           </p>
           <ul className="mt-2 space-y-1 text-sm">
-            {kwList.slice(0, 4).map((k) => {
+            {kwList.map((k) => {
               const n = countOf(fullText, k);
               return (
                 <li key={k} className="flex justify-between gap-2">
                   <span className="truncate text-slate-600">{k}</span>
-                  <span className={`tabular-nums ${n >= 5 && n <= 20 ? "text-emerald-700" : "text-amber-700"}`}>{n}회</span>
+                  <span className="tabular-nums text-slate-700">{n}회</span>
                 </li>
               );
             })}
-            {kwList.length === 0 && <li className="text-xs text-slate-400">키워드를 넣으면 글 속 횟수가 보입니다 (5~20회 권장).</li>}
+            {kwList.length === 0 && <li className="text-xs text-slate-400">키워드를 넣으면 글 속 횟수가 보입니다.</li>}
           </ul>
         </section>
 
