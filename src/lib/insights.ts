@@ -336,7 +336,7 @@ export const insights: Insight[] = [
     category: "세미나",
     keywords: ["크로스보더 자산관리", "자산관리 세미나", "역외보험", "투자이민", "달러자산"],
     date: "2026-12-20",
-    status: "draft",
+    status: "published",
     lead: "2027년 1월 6일(수) 오후 2시, 서울 강남에서 크로스보더 자산관리 세미나를 엽니다. 보험설계사와 금융 분야 커리어를 준비하는 분을 위한 자리이며, 10명만 사전 신청으로 모십니다.",
     sections: [
       {
